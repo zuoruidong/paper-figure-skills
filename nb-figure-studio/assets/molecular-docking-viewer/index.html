@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Molecular docking figure</title>
+  <script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.0/build/3Dmol-min.js"></script>
+  <style>
+    :root {
+      --ink: #173642;
+      --muted: #667a83;
+      --rule: #d8e1e5;
+      --protein: #8caeba;
+      --contact: #3f7f8b;
+      --ligand: #d9792b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f6f8;
+      color: var(--ink);
+      font-family: Arial, "Helvetica Neue", sans-serif;
+    }
+    main {
+      width: min(1280px, calc(100vw - 32px));
+      margin: 24px auto;
+      background: white;
+      border: 1px solid var(--rule);
+      box-shadow: 0 12px 32px rgba(28, 61, 73, 0.08);
+    }
+    header { padding: 24px 28px 18px; border-bottom: 1px solid var(--rule); }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    header p { margin: 0; color: var(--muted); font-size: 14px; }
+    #viewer { width: 100%; height: min(72vh, 760px); min-height: 520px; background: white; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--rule);
+      background: #fbfcfd;
+    }
+    button {
+      border: 1px solid #b8cbd3;
+      border-radius: 6px;
+      background: white;
+      color: #214957;
+      padding: 9px 13px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button.active { background: #e8f1f4; border-color: #7da4b2; }
+    button.primary { background: #276378; border-color: #276378; color: white; }
+    #status { color: var(--muted); font-size: 13px; }
+    .contacts {
+      padding: 14px 24px 20px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .legend { margin-right: 12px; white-space: nowrap; }
+    .swatch { display: inline-block; width: 15px; height: 9px; margin-right: 5px; vertical-align: 1px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="title">Molecular docking figure</h1>
+      <p id="subtitle"></p>
+    </header>
+    <div id="viewer"></div>
+    <div class="toolbar">
+      <button id="overview" class="active" type="button">A · Overall view</button>
+      <button id="contacts" type="button">B · Contact residues</button>
+      <button id="ligand" type="button">Ligand only</button>
+      <button id="export" class="primary" type="button">Download current view</button>
+      <span id="status">Loading…</span>
+    </div>
+    <div class="contacts">
+      <span class="legend"><i class="swatch" style="background:#8caeba"></i>receptor</span>
+      <span class="legend"><i class="swatch" style="background:#3f7f8b"></i>contact residues</span>
+      <span class="legend"><i class="swatch" style="background:#d9792b"></i>ligand</span>
+      <div id="contact-list"></div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const viewer = $3Dmol.createViewer("viewer", {
+        backgroundColor: "white",
+        antialias: true
+      });
+      const statusNode = document.getElementById("status");
+      const titleNode = document.getElementById("title");
+      const subtitleNode = document.getElementById("subtitle");
+      const contactListNode = document.getElementById("contact-list");
+      let config;
+
+      function clearStyle() {
+        viewer.removeAllLabels();
+        viewer.removeAllSurfaces();
+        viewer.setStyle({}, {});
+      }
+
+      function receptorSelector() {
+        return config.receptorChain ? { chain: config.receptorChain } : {};
+      }
+
+      function contactSelector() {
+        const selector = {
+          resi: config.contacts.map((item) => Number(item.residue_number))
+        };
+        if (config.receptorChain) selector.chain = config.receptorChain;
+        return selector;
+      }
+
+      function renderOverview() {
+        clearStyle();
+        viewer.setStyle(receptorSelector(), {
+          cartoon: { color: "#8caeba", opacity: 0.95 }
+        });
+        viewer.setStyle({ resn: config.ligandResname }, {
+          stick: { radius: 0.22, colorscheme: "orangeCarbon" },
+          sphere: { scale: 0.18, colorscheme: "orangeCarbon" }
+        });
+        viewer.zoomTo();
+        viewer.zoom(1.15);
+        viewer.rotate(14, "y");
+        viewer.rotate(-7, "x");
+        viewer.render();
+        document.getElementById("overview").classList.add("active");
+        document.getElementById("contacts").classList.remove("active");
+        document.getElementById("ligand").classList.remove("active");
+        statusNode.textContent = "Overall view";
+      }
+
+      function renderContacts() {
+        clearStyle();
+        viewer.setStyle(contactSelector(), {
+          stick: { radius: 0.08, color: "#7eaab3" }
+        });
+        const labelled = config.labelResidues.map((item) => Number(item.residue_number));
+        const labelledSelector = { resi: labelled };
+        if (config.receptorChain) labelledSelector.chain = config.receptorChain;
+        viewer.setStyle(labelledSelector, {
+          stick: { radius: 0.14, color: "#3f7f8b" }
+        });
+        viewer.setStyle({ resn: config.ligandResname }, {
+          stick: { radius: 0.24, colorscheme: "orangeCarbon" },
+          sphere: { scale: 0.22, colorscheme: "orangeCarbon" }
+        });
+        for (const item of config.labelResidues) {
+          const p = item.label_position;
+          const c = config.ligandCenter;
+          const dx = p.x - c.x;
+          const dy = p.y - c.y;
+          const dz = p.z - c.z;
+          const length = Math.max(Math.hypot(dx, dy, dz), 0.001);
+          viewer.addLabel(item.label, {
+            position: {
+              x: p.x + dx / length * 2.2,
+              y: p.y + dy / length * 2.2,
+              z: p.z + dz / length * 2.2
+            },
+            backgroundColor: "white",
+            backgroundOpacity: 0.9,
+            borderColor: "#8aaeb7",
+            borderThickness: 1,
+            fontColor: "#173642",
+            fontSize: 10,
+            font: "Arial"
+          });
+        }
+        viewer.zoomTo(contactSelector());
+        viewer.zoom(1.15);
+        viewer.center({ resn: config.ligandResname });
+        viewer.rotate(20, "y");
+        viewer.rotate(-7, "x");
+        viewer.render();
+        document.getElementById("overview").classList.remove("active");
+        document.getElementById("contacts").classList.add("active");
+        document.getElementById("ligand").classList.remove("active");
+        statusNode.textContent = "Contact-residue view";
+      }
+
+      function renderLigand() {
+        clearStyle();
+        viewer.setStyle({ resn: config.ligandResname }, {
+          stick: { radius: 0.22, colorscheme: "orangeCarbon" },
+          sphere: { scale: 0.20, colorscheme: "orangeCarbon" }
+        });
+        viewer.zoomTo({ resn: config.ligandResname });
+        viewer.zoom(0.8);
+        viewer.rotate(20, "y");
+        viewer.rotate(-8, "x");
+        viewer.render();
+        document.getElementById("overview").classList.remove("active");
+        document.getElementById("contacts").classList.remove("active");
+        document.getElementById("ligand").classList.add("active");
+        statusNode.textContent = "Ligand-only view";
+      }
+
+      function downloadCurrentView() {
+        const link = document.createElement("a");
+        link.href = viewer.pngURI();
+        link.download = "docking-view.png";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+
+      Promise.all([
+        fetch("./viewer_config.json").then((response) => {
+          if (!response.ok) throw new Error("viewer_config.json not found");
+          return response.json();
+        }),
+        fetch("./complex_prepared.pdb").then((response) => {
+          if (!response.ok) throw new Error("complex_prepared.pdb not found");
+          return response.text();
+        })
+      ])
+        .then(([loadedConfig, pdb]) => {
+          config = loadedConfig;
+          titleNode.textContent = config.title;
+          subtitleNode.textContent = config.subtitle;
+          viewer.addModel(pdb, "pdb");
+          contactListNode.textContent =
+            `Contacts ≤ ${config.contactCutoff ?? "configured"} Å: ` +
+            config.contacts.map((item) => item.label).join("  ");
+          renderOverview();
+          statusNode.textContent =
+            `Ready · ${config.contacts.length} contacts · ${config.labelResidues.length} labelled`;
+        })
+        .catch((error) => {
+          console.error(error);
+          statusNode.textContent = `Render failed: ${error.message}`;
+        });
+
+      document.getElementById("overview").addEventListener("click", renderOverview);
+      document.getElementById("contacts").addEventListener("click", renderContacts);
+      document.getElementById("ligand").addEventListener("click", renderLigand);
+      document.getElementById("export").addEventListener("click", downloadCurrentView);
+    })();
+  </script>
+</body>
+</html>

@@ -3,12 +3,12 @@ name: nb-figure-studio
 description: >-
   Unified scientific-figure workflow for creating, reading, auditing, revising,
   redesigning, and imitating data plots, multi-panel figures, vector schematics,
-  graphical abstracts, and publication artwork. Use for 科研绘图、出图、审图、
-  翻修、仿图、论文配图、figure redesign, reference-style adaptation, or final-size
-  export review. Do not use for dashboards, video, or purely statistical analysis
-  that does not need a figure.
+  molecular docking figures, graphical abstracts, and publication artwork. Use
+  for 科研绘图、出图、审图、分子对接图、翻修、仿图、论文配图、figure redesign,
+  reference-style adaptation, or final-size export review. Do not use for
+  dashboards, video, or purely statistical analysis that does not need a figure.
 metadata:
-  version: "1.3"
+  version: "1.4"
 ---
 
 # NB-figure-studio
@@ -89,6 +89,12 @@ when the missing choice changes the scientific output or the drawing backend.
   [references/ppi-network-layouts.md](references/ppi-network-layouts.md) and use
   `scripts/build_ppi_rings.py`; it exports an editable CX2 with preset geometry
   and style.
+- **Molecular docking pose:** read
+  [references/molecular-docking-cb-dock2.md](references/molecular-docking-cb-dock2.md)
+  before preparing structures, running CB-Dock2, interpreting contacts, or
+  building a receptor–ligand figure. Use
+  `scripts/prepare_docking_view.py` for PDB normalization, heavy-atom contact
+  distances, and the bundled 3Dmol starter viewer.
 - **Reference-derived R figure:** read
   [references/reference-figure-recipes.md](references/reference-figure-recipes.md)
   before recreating volcano plots, circular UMAPs, L-axis UMAPs, irregular hull

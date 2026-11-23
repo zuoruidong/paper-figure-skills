@@ -142,6 +142,24 @@ looks aligned can still have unequal tick-label margins or panel widths.
 - In schematics, one accent marks the paper's novel component; flow direction and
   arrowheads should carry meaning without reliance on color.
 
+## Molecular docking poses
+
+- Use a white background. Exclude webpage chrome, sequence strips, score tables,
+  forms, cursors, and unrelated UI from the figure.
+- Make the ligand the most salient object: orange (`#D9792B`) or another warm
+  accent against a desaturated blue-gray receptor (`#8CAEBA`).
+- For an overall panel, use a thin cartoon receptor and keep the ligand visible at
+  the binding location.
+- For a contact-detail panel, remove the backbone when requested and show only
+  the ligand plus contact-residue side chains. Use teal (`#3F7F8B`) for contacts.
+- Center the ligand, not the protein bounding box. Confirm the final crop because
+  receptor-centered views can push the ligand toward an edge.
+- Directly label the nearest 10–15 contact residues when space is tight. Put the
+  complete contact list below the panel or in the caption instead of stacking
+  overlapping labels over the molecule.
+- Describe contact proximity separately from interaction chemistry. A distance
+  table alone does not prove a hydrogen bond or another specific interaction.
+
 ## Export bundle
 
 Keep:

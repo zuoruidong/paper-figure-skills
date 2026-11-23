@@ -8,18 +8,18 @@ rules, and revision workflows for Codex.
 这个公开库由 [@zuoruidong](https://github.com/zuoruidong) 维护。作者会持续把平时看到的高质量科研图、好用的绘图代码、审图经验和翻修技巧整理进
 `NB-figure-studio`，让它不只是一个静态模板，而是一套会不断学习和更新的科研绘图 skill。
 
-当前版本：**v1.2**。后续每次加入值得复用的新技巧，都会更新版本、验证技能并同步到这里。
+当前版本：**v1.4**。后续每次加入值得复用的新技巧，都会更新版本、验证技能并同步到这里。
 
 ## Included skills
 
 ### `NB-figure-studio`
 
-**Version:** 1.2
+**Version:** 1.4
 
 A unified scientific-figure workflow for:
 
 - creating data plots, multi-panel figures, vector schematics, graphical
-  abstracts, and publication artwork;
+  abstracts, molecular docking figures, and publication artwork;
 - reading and interpreting paper figures;
 - auditing scientific integrity, visual hierarchy, accessibility, and export
   quality;
@@ -33,6 +33,8 @@ A unified scientific-figure workflow for:
 - tracking template provenance and adaptation level, with a mandatory
   statistics/reproducibility report for quantitative panels;
 - running a complete make → audit → revise → deliver loop.
+- preparing CB-Dock2 receptor–ligand results for contact-distance analysis and
+  reproducible ligand/contact-residue figures.
 
 New reusable plotting techniques and review lessons are integrated into the
 relevant reference file, validated, versioned, and pushed to this public
@@ -76,6 +78,8 @@ Use $nb-figure-studio to recreate this circular UMAP in R, then compare structur
 and data-driven fidelity separately.
 Use $nb-figure-studio to generate three UMAP styles from the same Seurat object,
 show them side by side, and let me choose before exporting the final PDF.
+Use $nb-figure-studio to prepare my CB-Dock2 protein–ligand complex for contact
+analysis and build a publication-style docking figure.
 ```
 
 ## Principles

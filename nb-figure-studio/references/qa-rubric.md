@@ -149,6 +149,25 @@ Improves finish without changing interpretation:
 - The report states `n`, transformations, statistics, source data, and output files.
 - Automated checks are reported as screening results, not scientific approval.
 
+### Molecular docking
+
+- The target accession/species, ligand identifier, input 3D coordinates, docking
+  service/version, pocket ID, and selected score are traceable.
+- The displayed pose corresponds to the checked pocket row; `View` alone is not
+  evidence that the row's pose is active.
+- Protein resolution, predicted-versus-experimental status, chain choice, and
+  chain breaks are disclosed when relevant.
+- The receptor is centered for panel A, while the ligand is centered in the
+  contact-detail panel.
+- No browser navigation, sequence strip, job table, or interactive popover is
+  embedded in the final figure.
+- Contact residues are derived from the selected pose and a stated distance
+  criterion or provided contact table.
+- Direct labels do not cover the ligand; complete contact lists remain visible in
+  the footer or caption if only the nearest residues are labeled in the render.
+- The score is described as a docking score, not an experimental binding free
+  energy. Specific interaction types are claimed only when verified separately.
+
 ### Revise
 
 - Invariants are listed before edits.
