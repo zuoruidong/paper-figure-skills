@@ -8,7 +8,7 @@ description: >-
   export review. Do not use for dashboards, video, or purely statistical analysis
   that does not need a figure.
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 # NB-figure-studio
@@ -85,6 +85,10 @@ when the missing choice changes the scientific output or the drawing backend.
 - **Domain plot:** use a validated domain script when the data contract matches.
   For the chart families learned in this toolkit, use the internal recipe index
   below rather than assuming a separately installed domain skill exists.
+- **PPI/network diagram:** for concentric, ring, or hub-focused layouts, read
+  [references/ppi-network-layouts.md](references/ppi-network-layouts.md) and use
+  `scripts/build_ppi_rings.py`; it exports an editable CX2 with preset geometry
+  and style.
 - **Reference-derived R figure:** read
   [references/reference-figure-recipes.md](references/reference-figure-recipes.md)
   before recreating volcano plots, circular UMAPs, L-axis UMAPs, irregular hull

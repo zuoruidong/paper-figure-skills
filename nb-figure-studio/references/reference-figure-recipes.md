@@ -15,10 +15,38 @@ for the user's data.
 | L-shaped UMAP axes with direct labels | [L-axis UMAP](#l-axis-umap-with-scrnatoolvis) | UMAP coordinates + group metadata |
 | Colored irregular dashed boundaries | [Hull UMAP](#irregular-hull-umap-with-ggunchull) | UMAP coordinates + group metadata |
 | One gene per sector with many evidence tracks | [Evidence wheel](#multi-track-evidence-wheel) | Feature sectors + categorical/numeric tracks |
+| PPI network with two/three concentric rings or hub focus | [ppi-network-layouts.md](ppi-network-layouts.md) | Node-edge table + declared hierarchy |
 
 Use the shared [design-system.md](design-system.md) for typography, palette,
 density hierarchy, panel consistency, and export. The chart-specific sections below
 cover only decisions that change interpretation or implementation.
+
+## PPI network layouts
+
+When the request concerns protein–protein interactions, read
+[ppi-network-layouts.md](ppi-network-layouts.md) before choosing a layout.
+
+Use:
+
+- a two-ring design for 3–8 key genes plus 10–30 associated genes;
+- a three-ring design for 25–80 connected nodes with a stated three-level split;
+- a single perimeter ring for roughly 15–35 nodes;
+- hub–spoke mini-panels when the story is about individual hubs.
+
+Generate an editable Cytoscape Web CX2 with:
+
+```bash
+python scripts/build_ppi_rings.py \
+  --edges edges.tsv \
+  --out ppi.cx2 \
+  --rings 2 \
+  --inner-count 5
+```
+
+Use `--rings 3 --inner-count 4 --middle-count 7` for the three-ring recipe.
+Ring position is a visual hierarchy unless a biological class was explicitly
+defined and documented. A PPI edge is not proof of direct physical interaction or
+causal direction without separate validation.
 
 ## Volcano plot
 
