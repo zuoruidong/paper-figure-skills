@@ -3,12 +3,12 @@ name: nb-figure-studio
 description: >-
   Unified scientific-figure workflow for creating, reading, auditing, revising,
   redesigning, and imitating data plots, multi-panel figures, vector schematics,
-  molecular docking figures, graphical abstracts, and publication artwork. Use
-  for 科研绘图、出图、审图、分子对接图、翻修、仿图、论文配图、figure redesign,
+  protein–protein docking analysis and molecular docking figures, graphical abstracts, and publication artwork. Use
+  for 科研绘图、出图、审图、分子对接图、蛋白蛋白对接分析、蛋白界面作用图、nbskill、翻修、仿图、论文配图、figure redesign,
   reference-style adaptation, or final-size export review. Do not use for
   dashboards, video, or purely statistical analysis that does not need a figure.
 metadata:
-  version: "1.4"
+  version: "1.5"
 ---
 
 # NB-figure-studio
@@ -89,7 +89,12 @@ when the missing choice changes the scientific output or the drawing backend.
   [references/ppi-network-layouts.md](references/ppi-network-layouts.md) and use
   `scripts/build_ppi_rings.py`; it exports an editable CX2 with preset geometry
   and style.
-- **Molecular docking pose:** read
+- **Protein–protein docking (two protein chains):** read
+  [references/protein-docking.md](references/protein-docking.md) for pose selection,
+  controls, affinity estimates, the A–F figure and matching tables. Run
+  `scripts/ppi_contacts.py` on the selected pose before annotating the interface.
+  Distinguish structural docking from gene-network layouts.
+- **Small-molecule docking pose:** read
   [references/molecular-docking-cb-dock2.md](references/molecular-docking-cb-dock2.md)
   before preparing structures, running CB-Dock2, interpreting contacts, or
   building a receptor–ligand figure. Use

@@ -20,7 +20,8 @@ trail.
 | Differential-expression volcano | Internal [reference-figure-recipes.md](reference-figure-recipes.md#volcano-plot) | Validate the DE table contract, thresholds, labels, and display cap |
 | Circular/L-axis/hull UMAP, multi-track evidence wheel | Internal [reference-figure-recipes.md](reference-figure-recipes.md#figure-family-router) | Choose the structural recipe before coding |
 | Two-/three-ring or hub-focused PPI networks | Internal [ppi-network-layouts.md](ppi-network-layouts.md) and `scripts/build_ppi_rings.py` | Generate editable CX2 with true circles, ring-consistent node sizes, and declared hierarchy |
-| Receptor–ligand docking pose | Internal [molecular-docking-cb-dock2.md](molecular-docking-cb-dock2.md) and `scripts/prepare_docking_view.py` | Validate CB-Dock2 inputs/results, compute heavy-atom contacts, and prepare ligand/contact-residue views |
+| Protein–protein docking | [protein-docking.md](protein-docking.md) and `scripts/ppi_contacts.py` | Audit two chains, classify contacts, produce a residue map and synchronize pose-specific outputs |
+| Protein–small molecule docking pose | Internal [molecular-docking-cb-dock2.md](molecular-docking-cb-dock2.md) and `scripts/prepare_docking_view.py` | Validate CB-Dock2 inputs/results, compute heavy-atom contacts, and prepare ligand/contact-residue views |
 | Open-ended figure style selection | Internal [variant-gallery.md](variant-gallery.md) | Render 2–4 data-invariant variants and let the user choose |
 | Script/template/adaptation provenance, statistical report, QA boundaries | Internal [asset-routing-and-reproducibility.md](asset-routing-and-reproducibility.md) | Record semantic matching, adaptation level, reproducibility, and checks |
 | DE diagnostic plots | `de-visualization` | MA, volcano, PCA, distance heatmap, dispersion |
@@ -69,6 +70,8 @@ the rendered pages and ambiguous crops. OCR or extracted text is not a substitut
 for viewing marks, layout, color, overlap, and image evidence.
 
 ### Molecular Docking
+
+For two proteins follow [protein-docking.md](protein-docking.md). The CB-Dock2 route below applies to small molecules.
 
 For CB-Dock2 execution, PDB preparation, contact interpretation, and docking-pose
 figures, read
